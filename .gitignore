@@ -15,5 +15,6 @@
 /node_modules/*
 /pkg/linux_amd64/*
 /pkg/*.*/
+/service/env
 /src/*.*/
 /var/*

@@ -11,3 +11,5 @@ useradd --system dnsapi
 
 chown dnsapi:dnsapi /etc/tinydns/root/acme
 
+touch /etc/tinydns/root/htpasswd
+

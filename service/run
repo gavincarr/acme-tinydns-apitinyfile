@@ -1,19 +1,23 @@
 #!/bin/sh                                                                                                              
 
+# Defaults
 LISTEN=:3137
-# To listen on a particular ip update and uncomment the following line
-#LISTEN=1.2.3.4:3137
-# To use TLS, provide paths to your certificate and key files
-#CERT=/path/to/tls.cert
-#KEY=/path/to/tls.key
+HTPASSWD=/etc/tinydns/root/htpasswd
+
+# To customise, `cp env.dist env` and modify the shell variables in env
+if [ -f env ]; then
+  source env
+fi
 
 exec 2>&1
 
 if [ -z "$CERT" ]; then
   exec /usr/bin/setuidgid dnsapi \
-    /usr/bin/apitinyfile -wd -l "$LISTEN" /etc/tinydns/root/acme
+    /usr/bin/apitinyfile -wd -l "$LISTEN" -p "$HTPASSWD" \
+      /etc/tinydns/root/acme
 else
   exec /usr/bin/setuidgid dnsapi \
-    /usr/bin/apitinyfile -wd -l "$LISTEN" -c "$CERT" -k "$KEY" /etc/tinydns/root/acme
+    /usr/bin/apitinyfile -wd -l "$LISTEN" -p "$HTPASSWD" -c "$CERT" -k "$KEY" \
+      /etc/tinydns/root/acme
 fi
 
