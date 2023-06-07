@@ -1,0 +1,13 @@
+#!/bin/bash
+
+if [ ! -d /etc/tinydns/root ]; then
+  echo "No /etc/tinydns/root directory exists?"
+  exit 1
+fi
+
+mkdir -p /etc/tinydns/root/acme
+
+useradd --system dnsapi
+
+chown dnsapi:dnsapi /etc/tinydns/root/acme
+
