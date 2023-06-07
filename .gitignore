@@ -16,5 +16,7 @@
 /pkg/linux_amd64/*
 /pkg/*.*/
 /service/env
+/service/log/*
+/service/supervise
 /src/*.*/
 /var/*
