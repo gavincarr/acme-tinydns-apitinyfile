@@ -1,5 +1,5 @@
 
 # Allow dnsapi to run a tinydns make as root
-Cmnd_Alias TINYDNS_MAKE = /usr/bin/make -d /etc/tinydns/root -f /etc/tinydns/root/Makefile
+Cmnd_Alias TINYDNS_MAKE = /usr/bin/make -f /etc/tinydns/root/Makefile
 dnsapi ALL=(ALL) NOPASSWD: TINYDNS_MAKE
 

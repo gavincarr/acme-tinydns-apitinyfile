@@ -35,5 +35,5 @@ if [ "$HOOK_METHOD" == PUT ]; then
 fi
 
 # Note this requires a sudoers NOPASSWD entry, since we're running as the `dnsapi` user
-sudo make
+sudo /usr/bin/make -f /etc/tinydns/root/Makefile
 

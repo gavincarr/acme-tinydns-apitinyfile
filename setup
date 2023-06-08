@@ -22,7 +22,7 @@ cp $DIR/acme-tinydns-post /usr/bin
 
 # Install our sudoers entry
 if [ -d /etc/sudoers.d ]; then
-  cp $DIR/dnsapi.sudoers /etc/suders.d/dnsapi
+  cp $DIR/dnsapi.sudoers /etc/sudoers.d/dnsapi
 
 elif [ -f /etc/sudoers ]; then
   echo >> /etc/sudoers
