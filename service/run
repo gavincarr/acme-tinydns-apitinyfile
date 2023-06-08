@@ -15,10 +15,12 @@ exec 2>&1
 if [ -z "$CERT" ]; then
   exec /usr/bin/setuidgid dnsapi \
     /usr/bin/apitinyfile -wd -l "$LISTEN" -p "$HTPASSWD" \
+      --post-hook /usr/bin/acme-tinydns-post \
       /etc/tinydns/root/acme
 else
   exec /usr/bin/setuidgid dnsapi \
     /usr/bin/apitinyfile -wd -l "$LISTEN" -p "$HTPASSWD" -c "$CERT" -k "$KEY" \
+      --post-hook /usr/bin/acme-tinydns-post \
       /etc/tinydns/root/acme
 fi
 
