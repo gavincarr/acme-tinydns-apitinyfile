@@ -1,4 +1,7 @@
 #!/bin/bash
+#
+# acme-tinydns-apitinyfile setup script (run once as root)
+#
 
 if [ ! -d /etc/tinydns/root ]; then
   echo "No /etc/tinydns/root directory exists?"
@@ -12,4 +15,21 @@ useradd --system dnsapi
 chown dnsapi:dnsapi /etc/tinydns/root/acme
 
 touch /etc/tinydns/root/htpasswd
+
+# Install acme-tinydns-post to /usr/bin
+DIR=$(dirname $0)
+cp $DIR/acme-tinydns-post /usr/bin
+
+# Install our sudoers entry
+if [ -d /etc/sudoers.d ]; then
+  cp $DIR/dnsapi.sudoers /etc/suders.d/dnsapi
+
+elif [ -f /etc/sudoers ]; then
+  echo >> /etc/sudoers
+  cat $DIR/dnsapi.sudoers >> /etc/sudoers
+
+else
+  echo "Cannot find a sudoers file in /etc to install dnsapi.sudoers - aborting unfinished"
+  exit 2
+fi
 

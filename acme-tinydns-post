@@ -1,0 +1,39 @@
+#!/bin/bash
+#
+# Post-hook for acme-tinydns-apitinyfile:
+# - checks PUT files are in the expected format (single line, tinydns TXT records)
+#   - deletes the file and exits with a non-zero return code on any problems
+# - runs tinydns `sudo make` after valid PUTs and DELETEs
+#
+
+# Ignore everything but PUTs and DELETEs
+if [ "$HOOK_METHOD" != PUT -a "$HOOK_METHOD" != DELETE ]; then
+  exit
+fi
+
+cd /etc/tinydns/root || exit 20
+
+if [ "$HOOK_METHOD" == PUT ]; then
+  # Give up if we have no file to check
+  test -f "$HOOK_PATH" || exit 0
+
+  # Check line-count == 1
+  LC=$(wc -l "$HOOK_PATH" | sed 's/ .*//')
+  if [ "$LC" != 1 ]; then
+    rm -f $HOOK_PATH
+    exit 21
+  fi
+
+  # Check file looks like a valid tinydns acme-challenge TXT record
+  grep -E -q "^'_acme-challenge\.[^:]+:[^:]+:[0-9]+ *$" $HOOK_PATH
+  if [ $? -ne 0 ]; then
+    # Invalid record?
+    rm -f $HOOK_PATH
+    exit 22
+  fi
+
+fi
+
+# Note this requires a sudoers NOPASSWD entry, since we're running as the `dnsapi` user
+sudo make
+
