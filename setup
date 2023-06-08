@@ -9,6 +9,7 @@ if [ ! -d /etc/tinydns/root ]; then
 fi
 
 mkdir -p /etc/tinydns/root/acme
+touch /etc/tinydns/root/acme/null
 
 useradd --system dnsapi
 

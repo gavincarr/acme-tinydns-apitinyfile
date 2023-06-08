@@ -32,6 +32,10 @@ if [ "$HOOK_METHOD" == PUT ]; then
     exit 22
   fi
 
+elif [ "$HOOK_METHOD" == DELETE ]; then
+  # For deletes, we need to touch the null file to force the tinydns data to be updated
+  DIR=$(dirname $HOOK_PATH)
+  touch $DIR/null
 fi
 
 # Note this requires a sudoers NOPASSWD entry, since we're running as the `dnsapi` user
