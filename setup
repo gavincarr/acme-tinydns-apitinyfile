@@ -13,7 +13,7 @@ touch /etc/tinydns/root/acme/null
 
 useradd --system dnsapi
 
-chown dnsapi:dnsapi /etc/tinydns/root/acme
+chown -R dnsapi:dnsapi /etc/tinydns/root/acme
 
 touch /etc/tinydns/root/htpasswd
 
