@@ -5,8 +5,9 @@ LISTEN=:3137
 HTPASSWD=/etc/tinydns/root/htpasswd
 
 # To customise, `cp env.dist env` and modify the shell variables in env
-if [ -f env ]; then
-  source env
+DIR=$(dirname $0)
+if [ -f $DIR/env ]; then
+  source $DIR/env
 fi
 
 exec 2>&1
